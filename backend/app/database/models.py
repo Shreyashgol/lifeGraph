@@ -16,7 +16,7 @@ from datetime import date as date_type
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, SQLModel
 
 
@@ -42,8 +42,8 @@ class UserTable(SQLModel, table=True):
     interests: list[str] = Field(sa_column=Column(JSON))
     active_projects: list[str] = Field(sa_column=Column(JSON))
     preferences: dict[str, Any] = Field(sa_column=Column(JSON))
-    created_at: datetime
-    updated_at: datetime
+    created_at: datetime = Field(sa_type=DateTime)
+    updated_at: datetime = Field(sa_type=DateTime)
 
 
 class ActivityTable(SQLModel, table=True):
@@ -53,7 +53,7 @@ class ActivityTable(SQLModel, table=True):
 
     id: str = Field(primary_key=True)
     user_id: str = Field(index=True)
-    timestamp: datetime = Field(index=True)
+    timestamp: datetime = Field(sa_type=DateTime, index=True)
     raw_text: str
     normalized_text: str | None = None
     category: str
@@ -89,9 +89,9 @@ class MemoryTable(SQLModel, table=True):
     supporting_activity_ids: list[str] = Field(sa_column=Column(JSON))
     status: str = Field(index=True)
     source: str | None = None
-    created_at: datetime
-    updated_at: datetime = Field(index=True)
-    expires_at: datetime | None = None
+    created_at: datetime = Field(sa_type=DateTime)
+    updated_at: datetime = Field(sa_type=DateTime, index=True)
+    expires_at: datetime | None = Field(default=None, sa_type=DateTime)
     metadata_: dict[str, Any] = Field(sa_column=Column("metadata", JSON))
 
 
@@ -128,4 +128,4 @@ class SummaryTable(SQLModel, table=True):
     tomorrow_focus: str
     # Storage-only: distinguishes multiple summaries written for the same day so
     # reads can return the most recent (not part of the DailySummary domain model).
-    created_at: datetime = Field(index=True)
+    created_at: datetime = Field(sa_type=DateTime, index=True)

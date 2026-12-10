@@ -26,4 +26,4 @@ services:
       - key: GOOGLE_CLIENT_ID      # Google OAuth 2.0 Web client ID
         sync: false
       - key: MODEL_NAME
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-120b

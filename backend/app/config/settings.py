@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     # Optional in Phase 1 so the application boots without an LLM key. The
     # intelligence layer (Phase 5) requires it.
     groq_api_key: str | None = None
-    model_name: str = "llama-3.3-70b-versatile"
+    model_name: str = "openai/gpt-oss-120b"
 
     # --- Auth --------------------------------------------------------------
     # Secret used to sign our own session JWTs. The insecure default is fine for

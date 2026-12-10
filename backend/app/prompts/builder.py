@@ -16,6 +16,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from app.config import get_settings
 from app.config.logging import get_logger
 from app.prompts.errors import MissingPromptVariableError
 from app.prompts.registry import PromptRegistry, get_prompt_registry
@@ -70,14 +71,15 @@ class PromptBuilder:
         text = _VARIABLE_PATTERN.sub(lambda match: str(variables[match.group(1)]), prompt.template)
 
         definition = prompt.definition
+        model = get_settings().model_name or definition.model
         _logger.info(
             "prompt_rendered",
-            extra={"prompt_name": name, "prompt_version": version, "model": definition.model},
+            extra={"prompt_name": name, "prompt_version": version, "model": model},
         )
         return RenderedPrompt(
             name=definition.name,
             version=definition.version,
-            model=definition.model,
+            model=model,
             temperature=definition.temperature,
             max_tokens=definition.max_tokens,
             timeout_seconds=definition.timeout_seconds,

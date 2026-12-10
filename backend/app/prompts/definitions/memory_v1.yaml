@@ -4,9 +4,9 @@ owner: MemoryIntelligenceService
 purpose: Decide whether an activity should create, update, or leave memory unchanged.
 input_schema: MemoryContext
 output_schema: MemoryProposal
-model: llama-3.1-8b-instant
+model: openai/gpt-oss-120b
 temperature: 0.1
-max_tokens: 500
+max_tokens: 1500
 timeout_seconds: 30
 retry_limit: 3
 output_format: json
