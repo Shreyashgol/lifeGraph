@@ -56,6 +56,8 @@ RULES
 
 - Return only valid JSON.
 - Do not re-solve the task or output a corrected proposal.
+- In LifeGraph's schema, "duration" is always a non-negative integer and 0 is the standard value when duration is not mentioned; NEVER ask to set "duration" to null or omit it.
+- Terse inputs (e.g. "study", "gym") with duration 0 and an accurate category are valid and should be approved if confidence is reasonable (around 0.5–0.85).
 - In "retry_reason", be specific and actionable (e.g. "category should be Deep
   Work, not Learning — the activity describes implementation, not study").
 - Leave "retry_reason" empty when the decision is "approve".
