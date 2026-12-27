@@ -6,14 +6,6 @@ LifeGraph transforms natural-language activity logs into an evolving, evidence-b
 understanding of how a user works, learns, and decides — producing explainable insights
 and personalized recommendations instead of raw activity statistics.
 
-<p>
-  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
-  <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-orchestration-1C3C3C">
-  <img alt="React + Vite" src="https://img.shields.io/badge/React%20%2B%20Vite-61DAFB?logo=react&logoColor=black">
-  <img alt="Groq" src="https://img.shields.io/badge/Groq-LLM-F55036">
-</p>
-
 > **The LLM reasons. The application decides.**
 
 ## Live Demo
