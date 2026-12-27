@@ -1,6 +1,6 @@
 # LifeGraph
 
-**AI-Powered Personal Intelligence Engine**
+**Personal Intelligence Engine**
 
 LifeGraph transforms natural-language activity logs into an evolving, evidence-backed
 understanding of how a user works, learns, and decides — producing explainable insights
